@@ -1,15 +1,10 @@
 import { useContext, useMemo } from "react";
-import { ProjectContext } from "../teacher/ProjectContext";
+import { ProjectContext } from "../teacher/ProjectDataContext";
 import "./StudentDashboard.css";
 
 export default function StudentDashboard() {
   const { projects } = useContext(ProjectContext);
   
-  // Get current student from localStorage
-  const currentStudent = useMemo(() => {
-    return localStorage.getItem("username") || "Student";
-  }, []);
-
   // Display all projects to students
   const studentProjects = useMemo(() => {
     return projects;
@@ -45,7 +40,7 @@ export default function StudentDashboard() {
       { label: "Upcoming Deadlines", value: 3, icon: "🗓️" },
       { label: "Average Marks", value: avgMarks, icon: "⭐" },
     ];
-  }, [studentProjects, currentStudent]);
+  }, [studentProjects]);
   return (
     <div className="student-dashboard">
       <header className="student-dashboard-header">

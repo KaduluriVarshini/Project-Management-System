@@ -1,6 +1,5 @@
-import { createContext, useEffect, useState } from "react";
-
-export const ProjectContext = createContext();
+import { useEffect, useState } from "react";
+import { ProjectContext } from "./ProjectDataContext";
 
 const STORAGE_KEY = "teacherProjects";
 

@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ProjectContext } from "./ProjectContext";
+import { ProjectContext } from "./ProjectDataContext";
 import "./TeacherDashboard.css";
 
 export default function TeacherDashboard() {

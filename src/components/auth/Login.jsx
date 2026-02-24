@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../../styles/dashboard.css";
+import "../../Styles/dashboard.css";
 
 export default function Login() {
   const navigate = useNavigate();

@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { ProjectContext } from "./ProjectContext";
+import { ProjectContext } from "./ProjectDataContext";
 import "./Submissions.css";
 
 export default function Submissions() {

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import "../styles/dashboard.css";
+import "../Styles/dashboard.css";
 
 export default function TopBar({ username = "User" }) {
   const navigate = useNavigate();

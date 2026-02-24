@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { ProjectContext } from "../teacher/ProjectContext";
+import { ProjectContext } from "../teacher/ProjectDataContext";
 import "./StudentSubmissions.css";
 
 function readFileAsDataUrl(file) {

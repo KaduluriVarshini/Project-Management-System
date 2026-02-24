@@ -1,6 +1,6 @@
 import Sidebar from "../Sidebar";
 import { Outlet } from "react-router-dom";
-import "../../styles/dashboard.css";
+import "../../Styles/dashboard.css";
 
 export default function TeacherLayout() {
   return (
