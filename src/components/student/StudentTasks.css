@@ -1,0 +1,126 @@
+.student-tasks-page {
+  color: #e2e8f0;
+}
+
+.student-tasks-header h1 {
+  font-size: 2.2rem;
+  color: #f8fafc;
+  margin-bottom: 6px;
+}
+
+.student-tasks-header p {
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.student-task-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.student-task-column h2 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-task-column h2::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.student-task-column h2.todo::before {
+  background: #64748b;
+}
+
+.student-task-column h2.progress::before {
+  background: #fbbf24;
+}
+
+.student-task-column h2.done::before {
+  background: #4ade80;
+}
+
+.student-task-column-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-task-card {
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.student-task-card.completed h3 {
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.student-task-card h3 {
+  color: #f8fafc;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.student-task-card p {
+  color: #94a3b8;
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+
+.student-task-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-task-card-footer > span {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.student-priority {
+  border-radius: 6px;
+  font-size: 0.72rem;
+  padding: 3px 7px;
+  text-transform: lowercase;
+}
+
+.student-priority.high {
+  background: rgba(251, 113, 133, 0.2);
+  color: #fb7185;
+}
+
+.student-priority.medium {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+}
+
+.student-priority.low {
+  background: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.student-task-check {
+  background: transparent;
+  color: #4ade80;
+  border: none;
+  cursor: default;
+  font-size: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .student-task-board {
+    grid-template-columns: 1fr;
+  }
+}

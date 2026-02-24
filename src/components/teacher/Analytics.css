@@ -1,0 +1,147 @@
+.analytics-container {
+  padding: 2px 0;
+  background: transparent;
+  min-height: 100vh;
+}
+
+.analytics-header {
+  margin-bottom: 16px;
+}
+
+.analytics-header h1 {
+  color: #f8fafc;
+  font-size: 2.2rem;
+  margin: 0 0 8px 0;
+}
+
+.analytics-header p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.analytics-card {
+  background: rgba(30, 41, 59, 0.62);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #334155;
+}
+
+.progress-section h2,
+.activity-section h2 {
+  color: #f8fafc;
+  font-size: 1.9rem;
+  margin: 0 0 12px 0;
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.no-data {
+  color: #94a3b8;
+  padding: 16px 0;
+}
+
+.analytics-progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.analytics-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.analytics-project-name {
+  color: #f1f5f9;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.analytics-progress-percent {
+  color: #e2e8f0;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.analytics-progress-bar {
+  height: 7px;
+  background: #334155;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.analytics-progress-fill {
+  height: 100%;
+  background: #5dd39e;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.activity-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+  padding: 8px 6px 2px;
+}
+
+.metric-item {
+  min-height: 82px;
+}
+
+.metric-value {
+  font-size: 2.45rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.metric-value.green {
+  color: #5dd39e;
+}
+
+.metric-value.indigo {
+  color: #8b8df8;
+}
+
+.metric-value.amber {
+  color: #f6c453;
+}
+
+.metric-value.rose {
+  color: #fb7185;
+}
+
+.metric-label {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-metrics {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .activity-metrics {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

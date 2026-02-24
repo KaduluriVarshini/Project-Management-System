@@ -1,0 +1,100 @@
+.student-submissions-page {
+  color: #e2e8f0;
+}
+
+.student-submissions-header h1 {
+  font-size: 2.2rem;
+  color: #f8fafc;
+  margin-bottom: 6px;
+}
+
+.student-submissions-header p {
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.student-submissions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.student-submission-card {
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.student-submission-info h3 {
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.student-submission-info p {
+  color: #94a3b8;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+.student-submission-info small {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.student-submission-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.student-submission-actions input {
+  color: #cbd5e1;
+  max-width: 260px;
+}
+
+.student-submission-actions span {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  max-width: 260px;
+  text-align: right;
+  word-break: break-word;
+}
+
+.student-submission-actions button {
+  background: #5dd39e;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  color: #052e2b;
+  font-weight: 600;
+}
+
+.student-submission-actions button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.student-submissions-empty {
+  color: #94a3b8;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 900px) {
+  .student-submission-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .student-submission-actions {
+    align-items: flex-start;
+    width: 100%;
+  }
+}

@@ -1,0 +1,41 @@
+.student-utility-page {
+  color: #e2e8f0;
+}
+
+.student-utility-page h1 {
+  font-size: 2.2rem;
+  color: #f8fafc;
+  margin-bottom: 6px;
+}
+
+.student-utility-page > p {
+  color: #94a3b8;
+  margin-bottom: 18px;
+}
+
+.student-utility-list {
+  display: grid;
+  gap: 12px;
+}
+
+.student-utility-card {
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.student-utility-card h3 {
+  color: #f8fafc;
+  margin-bottom: 6px;
+}
+
+.student-utility-card p {
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+.student-utility-card span {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}

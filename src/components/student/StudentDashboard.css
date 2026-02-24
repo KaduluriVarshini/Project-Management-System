@@ -1,0 +1,371 @@
+.student-dashboard {
+  color: #e2e8f0;
+}
+
+.student-dashboard-header h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 6px;
+  color: #f8fafc;
+}
+
+.student-dashboard-header p {
+  color: #94a3b8;
+  font-size: 0.98rem;
+  margin-bottom: 22px;
+}
+
+.student-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.student-stat-card {
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.student-stat-icon {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: rgba(91, 210, 165, 0.15);
+  font-size: 0.95rem;
+}
+
+.student-stat-card h3 {
+  font-size: 1.95rem;
+  margin-bottom: 4px;
+  color: #f8fafc;
+}
+
+.student-stat-card p {
+  font-size: 0.92rem;
+  color: #94a3b8;
+}
+
+.student-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.student-section-header h2,
+.student-lower-grid h2 {
+  font-size: 1.8rem;
+  color: #f8fafc;
+}
+
+.student-section-header button {
+  background: transparent;
+  color: #5dd39e;
+  border: none;
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.student-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.student-project-card {
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.student-project-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.student-project-top h3 {
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.student-project-subject {
+  color: #94a3b8;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.student-project-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-project-meta p {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.student-team-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.student-team-avatars span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #1e293b;
+  background: #2f7664;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  color: #d1fae5;
+  margin-left: -6px;
+}
+
+.student-team-avatars span:first-child {
+  margin-left: 0;
+}
+
+.student-project-status {
+  align-self: flex-start;
+  background: rgba(93, 211, 158, 0.15);
+  color: #6ee7b7;
+  border-radius: 9999px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  text-transform: lowercase;
+}
+
+.student-progress-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: #334155;
+  overflow: hidden;
+}
+
+.student-progress-track div {
+  height: 100%;
+  border-radius: 9999px;
+  background: #5dd39e;
+}
+
+.student-progress-row span {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.student-lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.student-task-list,
+.student-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.student-task-item,
+.student-activity-item {
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.student-task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.student-task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-task-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #64748b;
+}
+
+.student-task-left h4 {
+  color: #f8fafc;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.student-task-left p {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.student-task-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.student-task-dot.high {
+  background: #fb7185;
+}
+
+.student-task-dot.medium {
+  background: #fbbf24;
+}
+
+.student-task-dot.low {
+  background: #94a3b8;
+}
+
+.student-activity-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.student-activity-title > span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2f7664;
+  color: #d1fae5;
+  font-size: 0.64rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.student-activity-title p {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+}
+
+.student-activity-title small {
+  color: #64748b;
+  font-size: 0.75rem;
+  margin-left: 4px;
+}
+
+.student-activity-item > p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+/* Marks Display */
+.student-marks-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #334155;
+  background: rgba(52, 211, 153, 0.05);
+  padding: 12px 15px;
+  border-radius: 6px;
+}
+
+.marks-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.marks-label {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.team-marks-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.marks-badge {
+  background: #1e293b;
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #334155;
+}
+
+.marks-value {
+  color: #34d399;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.grade-display {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.grade-display strong {
+  color: #34d399;
+  font-size: 16px;
+  margin-left: 5px;
+}
+
+.no-projects-message {
+  color: #94a3b8;
+  font-size: 15px;
+  text-align: center;
+  padding: 40px;
+}
+
+@media (max-width: 1200px) {
+  .student-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .student-lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .student-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
