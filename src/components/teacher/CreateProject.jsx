@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { ProjectContext } from "./ProjectDataContext";
-import "./createproject.css";
+import "./CreateProject.css";
 
 // Sample team members data
 const AVAILABLE_MEMBERS = [
