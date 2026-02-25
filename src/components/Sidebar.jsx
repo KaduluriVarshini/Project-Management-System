@@ -24,12 +24,12 @@ export default function Sidebar({ role }) {
 
   return (
     <div className="sidebar">
-      <h2 className="logo">projectManagementSystem</h2>
+      <h2 className="logo">Project Management System</h2>
 
       {role === "teacher" ? (
         <>
           <NavLink to="/teacher">Dashboard</NavLink>
-          <NavLink to="/teacher/projects">All Projects</NavLink>
+          <NavLink to="/teacher/projects">Projects</NavLink>
           <NavLink to="/teacher/create">Create Project</NavLink>
           <NavLink to="/teacher/submissions">Submissions</NavLink>
           <NavLink to="/teacher/analytics">Analytics</NavLink>
@@ -37,10 +37,10 @@ export default function Sidebar({ role }) {
       ) : (
         <>
           <NavLink to="/student">Dashboard</NavLink>
-          <NavLink to="/student/projects">My Projects</NavLink>
-          <NavLink to="/student/tasks">My Tasks</NavLink>
+          <NavLink to="/student/projects">Projects</NavLink>
+          <NavLink to="/student/tasks">Tasks</NavLink>
           <NavLink to="/student/calendar">Calendar</NavLink>
-          <NavLink to="/student/submissions">My Submissions</NavLink>
+          <NavLink to="/student/submissions">Submissions</NavLink>
         </>
       )}
 

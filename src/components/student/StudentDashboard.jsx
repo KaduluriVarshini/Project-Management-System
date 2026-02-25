@@ -44,8 +44,8 @@ export default function StudentDashboard() {
   return (
     <div className="student-dashboard">
       <header className="student-dashboard-header">
-        <h1>My Dashboard</h1>
-        <p>Track your projects and collaborate with your team</p>
+        <h1>Student Dashboard</h1>
+        <p>Student workspace overview</p>
       </header>
 
       <section className="student-stats-grid">

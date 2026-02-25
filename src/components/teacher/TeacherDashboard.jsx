@@ -54,7 +54,7 @@ export default function TeacherDashboard() {
     <div className="teacher-dashboard">
       <div className="dashboard-header">
         <h1>Teacher Dashboard</h1>
-        <p>Monitor and manage all group projects</p>
+        <p>Teacher workspace overview</p>
       </div>
 
       <div className="stats-grid">
