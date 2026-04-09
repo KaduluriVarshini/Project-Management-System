@@ -32,6 +32,9 @@ export default function App() {
           <Route path="submissions" element={<Submissions />} />
           <Route path="analytics" element={<Analytics />} />
         </Route>
+
+        <Route path="/teacher-dashboard" element={<Navigate to="/teacher" replace />} />
+
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<StudentDashboard />} />
           <Route path="projects" element={<StudentProjects />} />
@@ -39,6 +42,8 @@ export default function App() {
           <Route path="calendar" element={<StudentCalendar />} />
           <Route path="submissions" element={<StudentSubmissions />} />
         </Route>
+
+        <Route path="/student-dashboard" element={<Navigate to="/student" replace />} />
 
         <Route path="*" element={<Navigate to="/" />} />
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { loginStudent, loginTeacher } from "../../services/authService";
 import "../../Styles/dashboard.css";
 
 export default function Login() {
@@ -20,25 +21,162 @@ export default function Login() {
     "https://picsum.photos/seed/pms-collab/420/260",
   ];
 
-  const handleLogin = () => {
+  const resolveRole = (apiResponse, selectedRole) => {
+    const rawRole =
+      apiResponse?.role ??
+      apiResponse?.user?.role ??
+      selectedRole ??
+      "student";
+
+    const normalized = String(rawRole).trim().toUpperCase();
+    if (normalized.includes("STUDENT")) {
+      return "STUDENT";
+    }
+    if (normalized.includes("TEACHER")) {
+      return "TEACHER";
+    }
+    return selectedRole === "teacher" ? "TEACHER" : "STUDENT";
+  };
+
+  const persistSession = (authResponse, selectedRole, usernameValue) => {
+    const apiRole = resolveRole(authResponse, selectedRole);
+    const fallbackUser = {
+      fullName: authResponse?.user?.fullName || usernameValue,
+      username: authResponse?.user?.username || usernameValue,
+      role: apiRole,
+    };
+
+    localStorage.setItem("token", authResponse?.token ?? "local-demo-token");
+    localStorage.setItem("user", JSON.stringify(authResponse?.user ?? fallbackUser));
+    localStorage.setItem("role", apiRole);
+    localStorage.setItem("username", fallbackUser.fullName || fallbackUser.username || "User");
+    localStorage.setItem("userRole", apiRole);
+    localStorage.setItem("rememberMe", rememberMe ? "true" : "false");
+
+    return apiRole;
+  };
+
+  const tryLocalLogin = (selectedRole, usernameValue, passwordValue) => {
+    const normalizedRole = selectedRole === "teacher" ? "TEACHER" : "STUDENT";
+    const normalizedUsername = String(usernameValue).trim().toLowerCase();
+    const normalizedPassword = String(passwordValue);
+
+    const demoUsers = [
+      { username: "admin", password: "password123", role: "TEACHER", fullName: "Admin" },
+      { username: "student", password: "password123", role: "STUDENT", fullName: "Student" },
+    ];
+
+    const matchedDemo = demoUsers.find(
+      (user) =>
+        user.role === normalizedRole &&
+        user.username === normalizedUsername &&
+        user.password === normalizedPassword
+    );
+
+    if (matchedDemo) {
+      return {
+        token: "local-demo-token",
+        role: matchedDemo.role,
+        user: {
+          fullName: matchedDemo.fullName,
+          username: matchedDemo.username,
+          role: matchedDemo.role,
+        },
+      };
+    }
+
+    const registeredRaw = localStorage.getItem("registeredUser");
+    if (!registeredRaw) {
+      return null;
+    }
+
+    try {
+      const registeredUser = JSON.parse(registeredRaw);
+      const registeredRole = String(registeredUser?.role ?? "student").toUpperCase();
+      const registeredUsername = String(registeredUser?.username ?? "").trim().toLowerCase();
+      const registeredPassword = String(registeredUser?.password ?? "");
+
+      const isRoleMatch =
+        (registeredRole.includes("TEACHER") && normalizedRole === "TEACHER") ||
+        (registeredRole.includes("STUDENT") && normalizedRole === "STUDENT");
+
+      if (
+        isRoleMatch &&
+        registeredUsername === normalizedUsername &&
+        registeredPassword &&
+        registeredPassword === normalizedPassword
+      ) {
+        return {
+          token: "local-registered-token",
+          role: normalizedRole,
+          user: {
+            fullName: registeredUser?.fullName || registeredUser?.username || usernameValue,
+            username: registeredUser?.username || usernameValue,
+            role: normalizedRole,
+          },
+        };
+      }
+    } catch {
+      return null;
+    }
+
+    return null;
+  };
+
+  const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
       setError("Please enter username and password");
       setSuccess("");
       return;
     }
 
-    localStorage.setItem("username", username.trim());
-    localStorage.setItem("userRole", role);
-    localStorage.setItem("rememberMe", rememberMe ? "true" : "false");
-    localStorage.setItem("displayName", fullName.trim() || username.trim());
-    setError("");
-    setSuccess("");
+    try {
+      const loginFn = role === "teacher" ? loginTeacher : loginStudent;
+      const res = await loginFn({ username: username.trim(), password, role });
+      const apiRole = persistSession(res, role, username.trim());
 
-    if (role === "teacher") {
-      navigate("/teacher");
+      setError("");
+      setSuccess("");
+
+      if (apiRole === "STUDENT") {
+        navigate("/student-dashboard");
+      } else {
+        navigate("/teacher-dashboard");
+      }
+    } catch (err) {
+      const isServerError = err?.response?.status >= 500;
+      const isNetworkError = !err?.response && Boolean(err?.message);
+
+      if (isServerError || isNetworkError) {
+        const localRes = tryLocalLogin(role, username, password);
+
+        if (localRes) {
+          const localRole = persistSession(localRes, role, username.trim());
+          setError("");
+          setSuccess("Backend is unavailable. Signed in with local demo mode.");
+
+          if (localRole === "STUDENT") {
+            navigate("/student-dashboard");
+          } else {
+            navigate("/teacher-dashboard");
+          }
+
+          return;
+        }
+      }
+
+      const message =
+        (isServerError
+          ? "Server error during login. Please try again in a moment or check backend logs."
+          : "") ||
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        err?.message ||
+        "Login failed. Please try again.";
+      setError(message);
+      setSuccess("");
       return;
     }
-    navigate("/student");
   };
 
   const handleRegister = () => {
@@ -56,6 +194,7 @@ export default function Login() {
     const newUser = {
       fullName: fullName.trim(),
       username: username.trim(),
+      password,
       role,
     };
     localStorage.setItem("registeredUser", JSON.stringify(newUser));
